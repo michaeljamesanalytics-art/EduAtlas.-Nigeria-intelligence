@@ -1,11 +1,11 @@
 {
   "edition": "daily-discovery-v2",
-  "generated_utc": "2026-11-28T14:33:24.848957+00:00",
+  "generated_utc": "2026-11-28T14:45:07.893437+00:00",
   "generated_date_wat": "2026-11-28",
   "target_time": "07:00 Africa/Lagos (WAT, UTC+1)",
   "scheduled_daily": true,
-  "last_attempt_utc": "2026-11-28T14:33:24.776943+00:00",
-  "last_successful_check_utc": "2026-11-28T14:33:24.776943+00:00",
+  "last_attempt_utc": "2026-11-28T14:45:07.835260+00:00",
+  "last_successful_check_utc": "2026-11-28T14:45:07.835260+00:00",
   "feed_health": "partial",
   "coverage_note": "Three selected federal agency RSS sources only; not every Nigerian education institution or state. Feed collection is discovery, not editorial verification.",
   "sources_succeeded": [
