@@ -27,14 +27,15 @@ FEEDS = [
     ('NUC', 'https://www.nuc.edu.ng/feed/', {'nuc.edu.ng'}),
 ]
 USER_AGENT = 'EduAtlas Nigeria Research Discovery/0.1 (+human-review-required)'
-KEYWORDS = [
-    ('Public finance', 'budget grant funding disbursement appropriation fiscal procurement expenditure'),
-    ('Foundational learning', 'reading literacy numeracy basic education foundational'),
-    ('Teachers', 'teacher teaching training professional'),
-    ('Curriculum', 'curriculum syllabus textbook subjects'),
-    ('Education data', 'school census nemis nedi data statistics'),
-    ('Digital learning', 'digital ai technology edtech chatbot online'),
-    ('Tertiary education', 'university tertiary academic research accreditation'),
+TOPIC_TERMS = [
+    ('Public finance', ('budget', 'funding', 'disbursement', 'appropriation', 'expenditure', 'procurement', 'matching grant', 'financial')),
+    ('Education data', ('school census', 'emis', 'nedi', 'statistics', 'education data')),
+    ('Teachers', ('teacher', 'teachers', 'teacher development', 'teaching workforce')),
+    ('Curriculum', ('curriculum', 'syllabus', 'textbook', 'subjects')),
+    ('Digital learning', ('digital learning', 'edtech', 'learning passport', 'e-learning', 'artificial intelligence')),
+    ('Tertiary education', ('university', 'universities', 'vice chancellor', 'polytechnic', 'scholarship', 'fellowship', 'postgraduate', 'tertiary', 'academic research')),
+    ('Technical and vocational education', ('vocational', 'apprenticeship', 'technical training', 'tvet')),
+    ('Foundational learning', ('reading', 'literacy', 'numeracy', 'primary school', 'basic education', 'early childhood', 'foundational')),
 ]
 
 def clean(raw: str, limit=360) -> str:
@@ -43,8 +44,9 @@ def clean(raw: str, limit=360) -> str:
     return x[:limit].rsplit(' ', 1)[0] + '…' if len(x) > limit else x
 
 def classify(title: str, summary: str) -> str:
-    text = (title + ' ' + summary).lower()
-    return next((topic for topic, keys in KEYWORDS if any(k in text for k in keys.split())), 'Governance')
+    text = ' ' + re.sub(r'[^a-z0-9]+', ' ', (title + ' ' + summary).lower()).strip() + ' '
+    return next((topic for topic, terms in TOPIC_TERMS
+                 if any(' ' + term + ' ' in text for term in terms)), 'Governance')
 
 def valid_url(u: str, allowed: set[str]) -> bool:
     p = urlparse(u)
