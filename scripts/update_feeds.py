@@ -148,7 +148,7 @@ def ubec_date(page: UBECPage) -> str | None:
         if date:
             return date
     visible = ' '.join(page.visible[:400])
-    match = re.search(r'\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+([A-Za-z]{3,9})[,.]?\\s+(20\\d{2})\\b', visible)
+    match = re.search(r'\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})[,.]?\s+(20\d{2})\b', visible)
     if match:
         for fmt in ('%d %b %Y', '%d %B %Y'):
             try:
@@ -166,7 +166,7 @@ def fetch_ubec() -> list[dict]:
         raw = resp.read(1_200_000).decode('utf-8', 'replace')
     parser = UBECPage()
     parser.feed(raw)
-    links = parser.links or re.findall(r'/news/[a-z0-9_\\-]+', raw, re.IGNORECASE)
+    links = parser.links or re.findall(r'/news/[a-z0-9_-]+', raw, re.IGNORECASE)
     urls = []
     for href in links:
         u = urljoin(home, href.split('#', 1)[0])
