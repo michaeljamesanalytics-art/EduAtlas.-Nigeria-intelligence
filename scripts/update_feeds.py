@@ -212,7 +212,7 @@ def main():
         try:
             items=fetch_ubec() if name == 'UBEC' else fetch(name,url,allowed)
             for x in items: result[x['url']]=x
-            successes.append({'source':name,'entries':len(items)})
+            successes.append({'source':name,'entries':len(items),'method':'official_news_pages' if name == 'UBEC' else 'rss'})
         except Exception as exc:
             failures.append({'source':name,'error':str(exc)[:190]})
             print(f'Warning: {name}: {exc}', file=sys.stderr)

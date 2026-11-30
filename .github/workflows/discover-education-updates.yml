@@ -1,5 +1,11 @@
 name: Nigeria education daily discovery
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_feeds.py'
+      - 'scripts/build_daily_brief.py'
+      - '.github/workflows/discover-education-updates.yml'
   schedule:
     # GitHub Actions cron uses UTC. Target: fresh by 07:00 WAT (06:00 UTC).
     # Two earlier attempts allow time for processing and delayed feeds.
