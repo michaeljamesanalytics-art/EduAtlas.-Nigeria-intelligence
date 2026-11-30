@@ -31,6 +31,10 @@ jobs:
           python scripts/update_feeds.py || echo "All feeds unavailable: this check will show degraded status"
       - name: Build evidence-safe daily status
         run: python scripts/build_daily_brief.py
+      - name: Validate record provenance and generated data before publishing
+        run: |
+          python scripts/validate_publication.py
+          node --check data/daily_brief.js
       - name: Publish feed, timestamps and status
         run: |
           git config user.name "github-actions[bot]"
