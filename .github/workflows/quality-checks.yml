@@ -1,0 +1,46 @@
+name: EduAtlas functional quality checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'styles.css'
+      - 'data/**'
+      - 'tests/**'
+      - '.github/workflows/quality-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  functional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check JavaScript and Python source
+        run: |
+          node --check app.js
+          node --check data/curated.js
+          node --check data/academy.js
+          node --check data/daily_brief.js
+          python -m py_compile scripts/update_feeds.py scripts/build_daily_brief.py tests/test_e2e.py
+          python -m json.tool data/academy.json >/dev/null
+          python -m json.tool data/curated.json >/dev/null
+          python -m json.tool data/daily_brief.json >/dev/null
+      - name: Install browser automation
+        run: pip install playwright==1.56.0
+      - name: Run desktop and mobile functional tests
+        env:
+          EDUATLAS_CHROME: /usr/bin/google-chrome
+        run: python tests/test_e2e.py
+      - name: Save browser test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eduatlas-browser-test-results
+          path: test-results/
+          if-no-files-found: ignore
