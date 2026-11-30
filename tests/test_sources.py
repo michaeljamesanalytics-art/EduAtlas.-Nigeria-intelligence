@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from update_feeds import UBECPage, ubec_date, classify, valid_url
+from update_feeds import parse_ubec_listing, classify, valid_url
 
 class DiscoveryTests(unittest.TestCase):
     def test_scholarship_not_mislabeled_as_foundational(self):
@@ -24,25 +24,27 @@ class DiscoveryTests(unittest.TestCase):
         self.assertFalse(valid_url("https://fake-ubec.gov.ng/news/test", {"ubec.gov.ng"}))
         self.assertFalse(valid_url("http://ubec.gov.ng/news/test", {"ubec.gov.ng"}))
 
-    def test_ubec_news_html(self):
-        page = UBECPage()
-        page.feed('<a href="/news/verified_story">Read more</a><a href="https://untrusted.example/news/story">Outside</a>')
-        self.assertEqual(page.links, ["/news/verified_story"])
+    def test_ubec_official_listing(self):
+        raw = {'blogs': [{'title': 'UBEC Commissions Digital Learning Centres Nationwide',
+                          'slug': 'ubec_commissions_digital_learning_centres_nationwide',
+                          'summary': 'Official programme statement',
+                          'createdAt': '2026-10-13T15:25:31.000Z'}],
+               'totalPages': 1}
+        rows = parse_ubec_listing(raw)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['date'], '2026-10-13')
+        self.assertEqual(rows[0]['agency'], 'UBEC')
+        self.assertEqual(rows[0]['status'], 'Unreviewed discovery')
+        self.assertEqual(rows[0]['url'], 'https://ubec.gov.ng/news/ubec_commissions_digital_learning_centres_nationwide')
 
-    def test_ubec_publication_date(self):
-        page = UBECPage()
-        page.feed('<meta property="article:published_time" content="2026-10-13T11:30:00+01:00"><h1>School infrastructure update</h1>')
-        self.assertEqual(ubec_date(page), "2026-10-13")
+    def test_ubec_reject_undated_records(self):
+        rows = parse_ubec_listing({'blogs':[{'title':'Undated','slug':'undated_story','createdAt':None}]})
+        self.assertEqual(rows, [])
 
-    def test_ubec_visible_fallback_date(self):
-        page = UBECPage()
-        page.feed('<div>calendar_month 13th Oct, 2026</div><h1>Digital centres commissioned</h1>')
-        self.assertEqual(ubec_date(page), "2026-10-13")
+    def test_ubec_reject_malformed_response(self):
+        with self.assertRaises(ValueError):
+            parse_ubec_listing({'message':'Unavailable'})
 
-    def test_no_invented_publication_date(self):
-        page = UBECPage()
-        page.feed("<h1>Undated story</h1><p>We report developments every year.</p>")
-        self.assertIsNone(ubec_date(page))
 
 if __name__=="__main__":
     unittest.main()

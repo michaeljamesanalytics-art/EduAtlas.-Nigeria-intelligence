@@ -1,7 +1,5 @@
 name: Probe public UBEC news surface
 on:
-  push:
-    paths: ['tests/probe_ubec_public.py']
   workflow_dispatch:
 permissions:
   contents: read

@@ -39,7 +39,7 @@ def build():
   'last_attempt_utc':attempts,
   'last_successful_check_utc':attempts if has_success else None,
   'feed_health':'partial' if failures and has_success else 'healthy' if has_success else 'unavailable',
-  'coverage_note':'Three selected federal agency RSS sources only; not every Nigerian education institution or state. Feed collection is discovery, not editorial verification.',
+  'coverage_note':'Three selected federal agency publication sources (FME and NUC RSS; UBEC public news API). This does not cover every state or institution. Discovery is not verification.',
   'sources_succeeded':successes,
   'sources_failed':failures,
   'recent_unreviewed_discoveries':latest,
