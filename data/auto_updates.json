@@ -154,6 +154,17 @@
     "impact": "Open the source, check the claim and date, and seek separate implementation evidence."
   },
   {
+    "id": "auto-ubec20261013ubeccommissionsdigitallearningcentresnation",
+    "date": "2026-10-13",
+    "topic": "Digital learning",
+    "agency": "UBEC",
+    "headline": "UBEC Commissions Digital Learning Centres Nationwide",
+    "summary": "The Universal Basic Education Commission (UBEC) has commissioned Digital Learning Centres across Nigeria, marking a significant step in the nation’s drive to strengthen digital education and expand access to technology-driven learning in basic schools",
+    "url": "https://ubec.gov.ng/news/ubec_commissions_digital_learning_centres_nationwide",
+    "status": "Unreviewed discovery",
+    "impact": "Verify this official publication and seek separate evidence for implementation and learning outcomes."
+  },
+  {
     "id": "auto-nuc20261012estaskscommitteeonnationalguidelinesonmicroc",
     "date": "2026-10-12",
     "topic": "Governance",
@@ -218,5 +229,27 @@
     "url": "https://www.nuc.edu.ng/ict-dev-bidding-document-for-ict-software/",
     "status": "Unreviewed discovery",
     "impact": "Open the source, check the claim and date, and seek separate implementation evidence."
+  },
+  {
+    "id": "auto-ubec20260919ubectasksstakeholdersonhopeeduimplementatio",
+    "date": "2026-09-19",
+    "topic": "Foundational learning",
+    "agency": "UBEC",
+    "headline": "UBEC tasks stakeholders on HOPE-EDU implementation",
+    "summary": "The Executive Secretary, Universal Basic Education Commission (UBEC), Dr Aisha Garba, has urged education stakeholders to strengthen implementation of the HOPE EDU Programme to improve basic education learning outcomes.",
+    "url": "https://ubec.gov.ng/news/ubec_tasks_stakeholders_on_hopeedu_implementation",
+    "status": "Unreviewed discovery",
+    "impact": "Verify this official publication and seek separate evidence for implementation and learning outcomes."
+  },
+  {
+    "id": "auto-ubec20260919ubecnochildshouldbedeniedqualityeducation",
+    "date": "2026-09-19",
+    "topic": "Foundational learning",
+    "agency": "UBEC",
+    "headline": "UBEC: No child should be denied quality education",
+    "summary": "The Executive Secretary of the Universal Basic Education Commission (UBEC), Dr Aisha Garba, has reaffirmed the commission’s commitment to ensuring that no child is denied access to quality education because of their circumstances.",
+    "url": "https://ubec.gov.ng/news/ubec_no_child_should_be_denied_quality_education",
+    "status": "Unreviewed discovery",
+    "impact": "Verify this official publication and seek separate evidence for implementation and learning outcomes."
   }
 ]

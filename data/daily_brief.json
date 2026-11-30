@@ -1,13 +1,13 @@
 {
   "edition": "daily-discovery-v2",
-  "generated_utc": "2026-11-30T22:54:02.727828+00:00",
+  "generated_utc": "2026-11-30T22:56:11.907653+00:00",
   "generated_date_wat": "2026-11-30",
   "target_time": "07:00 Africa/Lagos (WAT, UTC+1)",
   "scheduled_daily": true,
-  "last_attempt_utc": "2026-11-30T22:54:02.670467+00:00",
-  "last_successful_check_utc": "2026-11-30T22:54:02.670467+00:00",
-  "feed_health": "partial",
-  "coverage_note": "Three selected federal agency RSS sources only; not every Nigerian education institution or state. Feed collection is discovery, not editorial verification.",
+  "last_attempt_utc": "2026-11-30T22:56:11.821566+00:00",
+  "last_successful_check_utc": "2026-11-30T22:56:11.821566+00:00",
+  "feed_health": "healthy",
+  "coverage_note": "Three selected federal agency publication sources (FME and NUC RSS; UBEC public news API). This does not cover every state or institution. Discovery is not verification.",
   "sources_succeeded": [
     {
       "source": "FME",
@@ -15,17 +15,17 @@
       "method": "rss"
     },
     {
+      "source": "UBEC",
+      "entries": 3,
+      "method": "official_json_api"
+    },
+    {
       "source": "NUC",
       "entries": 10,
       "method": "rss"
     }
   ],
-  "sources_failed": [
-    {
-      "source": "UBEC",
-      "error": "UBEC news links are unavailable in the current homepage structure"
-    }
-  ],
+  "sources_failed": [],
   "recent_unreviewed_discoveries": [
     {
       "id": "auto-nuc20261124nucpledgestosupportinectowardstheconductof20",
