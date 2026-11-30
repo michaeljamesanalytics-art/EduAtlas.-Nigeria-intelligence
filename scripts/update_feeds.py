@@ -13,6 +13,8 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from urllib.parse import urljoin
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -23,7 +25,7 @@ OUT = ROOT / 'data' / 'auto_updates.json'
 STATUS = ROOT / 'data' / 'feed_status.json'
 FEEDS = [
     ('FME', 'https://education.gov.ng/feed/', {'education.gov.ng'}),
-    ('UBEC', 'https://ubec.gov.ng/feed/', {'ubec.gov.ng'}),
+    ('UBEC', 'https://ubec.gov.ng/', {'ubec.gov.ng'}),
     ('NUC', 'https://www.nuc.edu.ng/feed/', {'nuc.edu.ng'}),
 ]
 USER_AGENT = 'EduAtlas Nigeria Research Discovery/0.1 (+human-review-required)'
@@ -96,6 +98,109 @@ def fetch(name: str, url: str, allowed: set[str]) -> list[dict]:
                     'impact': 'Open the source, check the claim and date, and seek separate implementation evidence.'})
     return out
 
+
+class UBECPage(HTMLParser):
+    """Minimal parser for public UBEC news links and article metadata; no JS execution."""
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.meta = {}
+        self.visible = []
+        self.h1 = []
+        self.in_h1 = False
+        self.ignore = 0
+
+    def handle_starttag(self, tag, attrs):
+        att = dict(attrs)
+        if tag in ('script', 'style'):
+            self.ignore += 1
+        if tag == 'a':
+            u = att.get('href', '')
+            if u.startswith('/news/') or u.startswith('https://ubec.gov.ng/news/') or u.startswith('https://www.ubec.gov.ng/news/'):
+                self.links.append(u)
+        if tag == 'h1':
+            self.in_h1 = True
+        if tag == 'meta':
+            key = (att.get('property') or att.get('name') or '').lower()
+            if key:
+                self.meta[key] = att.get('content', '')
+        if tag == 'time' and att.get('datetime'):
+            self.meta.setdefault('time:datetime', att['datetime'])
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style'):
+            self.ignore = max(0, self.ignore - 1)
+        if tag == 'h1':
+            self.in_h1 = False
+
+    def handle_data(self, data):
+        if self.ignore or not data.strip():
+            return
+        if self.in_h1:
+            self.h1.append(data)
+        if len(self.visible) < 4000:
+            self.visible.append(data.strip())
+
+def ubec_date(page: UBECPage) -> str | None:
+    """Require an explicit publication date; never use the collection date."""
+    for key in ('article:published_time', 'datepublished', 'time:datetime'):
+        date = parse_date(page.meta.get(key, ''))
+        if date:
+            return date
+    visible = ' '.join(page.visible[:400])
+    match = re.search(r'\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+([A-Za-z]{3,9})[,.]?\\s+(20\\d{2})\\b', visible)
+    if match:
+        for fmt in ('%d %b %Y', '%d %B %Y'):
+            try:
+                return datetime.strptime(f'{match.group(1)} {match.group(2)} {match.group(3)}', fmt).date().isoformat()
+            except ValueError:
+                continue
+    return None
+
+def fetch_ubec() -> list[dict]:
+    """Read a small number of public /news/ pages when UBEC does not offer XML RSS."""
+    allowed = {'ubec.gov.ng'}
+    home = 'https://ubec.gov.ng/'
+    req = Request(home, headers={'User-Agent': USER_AGENT, 'Accept': 'text/html'})
+    with urlopen(req, timeout=25) as resp:
+        raw = resp.read(1_200_000).decode('utf-8', 'replace')
+    parser = UBECPage()
+    parser.feed(raw)
+    links = parser.links or re.findall(r'/news/[a-z0-9_\\-]+', raw, re.IGNORECASE)
+    urls = []
+    for href in links:
+        u = urljoin(home, href.split('#', 1)[0])
+        if valid_url(u, allowed) and u not in urls and len(urls) < 6:
+            urls.append(u)
+    if not urls:
+        raise ValueError('UBEC news links are unavailable in the current homepage structure')
+    entries = []
+    for u in urls:
+        try:
+            req = Request(u, headers={'User-Agent': USER_AGENT, 'Accept': 'text/html'})
+            with urlopen(req, timeout=20) as resp:
+                article = resp.read(1_000_000).decode('utf-8', 'replace')
+            doc = UBECPage()
+            doc.feed(article)
+            title = clean(' '.join(doc.h1) or doc.meta.get('og:title', ''), 170)
+            date = ubec_date(doc)
+            description = clean(doc.meta.get('description', '') or doc.meta.get('og:description', ''), 300)
+            if not title or not date or date > (datetime.now(timezone.utc)+timedelta(days=1)).date().isoformat():
+                continue
+            entries.append({
+                'id': 'auto-'+re.sub('[^a-z0-9]', '', ('UBEC'+date+title).lower())[:55],
+                'date': date, 'topic': classify(title, description),
+                'agency': 'UBEC', 'headline': title,
+                'summary': description or 'Automatically discovered UBEC publication. Read the original before citing it.',
+                'url': u, 'status': 'Unreviewed discovery',
+                'impact': 'Verify the official publication date, claim and separate implementation evidence.'
+            })
+        except Exception as exc:
+            print(f'UBEC article skipped: {u}: {str(exc)[:90]}', file=sys.stderr)
+    if not entries:
+        raise ValueError('UBEC public news pages yielded no reliably dated records')
+    return entries
+
 def main():
     prior = []
     if OUT.exists():
@@ -105,7 +210,7 @@ def main():
     successes=[]; failures=[]
     for name,url,allowed in FEEDS:
         try:
-            items=fetch(name,url,allowed)
+            items=fetch_ubec() if name == 'UBEC' else fetch(name,url,allowed)
             for x in items: result[x['url']]=x
             successes.append({'source':name,'entries':len(items)})
         except Exception as exc:
