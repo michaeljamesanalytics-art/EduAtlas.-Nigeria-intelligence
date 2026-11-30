@@ -31,3 +31,16 @@ for path in scripts[:3]:
                 print("context",repr(code[max(0,match.start()-100):match.end()+180]))
         hosts=sorted(set(re.findall(r"https?://[a-zA-Z0-9._:/?&=%-]{4,130}",code)))
         print("Candidate API hosts:",[h[:150] for h in hosts if "ubec" in h or "api" in h][:45])
+
+        print("Likely publication API paths:")
+        quoted = sorted(set(re.findall(r"""[`"'](/?[a-zA-Z0-9_/-]*(?:blog|news|media)[a-zA-Z0-9_/?=&-]*)[`"']""",code,re.I)))
+        print(quoted[:100])
+        for needle in ["blogs", "blog", "news"]:
+            filtered=[]
+            for m in re.finditer(re.escape(needle),code,re.I):
+                snippet=code[max(0,m.start()-180):m.end()+210]
+                if ("au(" in snippet or "iu(" in snippet or "ru." in snippet) and "api" not in snippet.lower()[:60]:
+                    filtered.append(snippet)
+            print("PUBLISHER_CALLS",needle,len(filtered))
+            for x in filtered[:16]:
+                print("CANDIDATE",repr(x))
