@@ -44,3 +44,19 @@ for path in scripts[:3]:
             print("PUBLISHER_CALLS",needle,len(filtered))
             for x in filtered[:16]:
                 print("CANDIDATE",repr(x))
+
+import json
+for path in ["/blog/all/1/3", "/blog/all/1/4"]:
+    u="https://wwwapi.ubec.gov.ng/api"+path
+    try:
+        with urlopen(Request(u,headers={"User-Agent":"EduAtlas public-source check","Accept":"application/json"}),timeout=25) as response:
+            raw=response.read(12000).decode("utf-8","replace")
+            print("OFFICIAL_API",path,"status",response.status,"type",response.headers.get("content-type"))
+            try:
+                obj=json.loads(raw)
+                print("JSON_TYPE",type(obj).__name__,"KEYS",list(obj)[:25] if isinstance(obj,dict) else "list")
+                print("JSON_SAMPLE",json.dumps(obj,ensure_ascii=False)[:2600])
+            except Exception as exc:
+                print("NONJSON",str(exc),raw[:300])
+    except Exception as exc:
+        print("OFFICIAL_API_ERROR",path,str(exc)[:300])
