@@ -1,5 +1,5 @@
 {
-  "last_attempt_utc": "2026-12-03T05:55:21.134242+00:00",
+  "last_attempt_utc": "2026-12-04T05:53:11.794065+00:00",
   "sources_ok": [
     {
       "source": "FME",
@@ -18,5 +18,5 @@
     }
   ],
   "failures": [],
-  "number_of_discoveries": 23
+  "number_of_discoveries": 24
 }
