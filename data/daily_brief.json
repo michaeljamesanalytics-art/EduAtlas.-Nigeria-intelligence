@@ -1,11 +1,11 @@
 {
   "edition": "daily-discovery-v2",
-  "generated_utc": "2026-12-08T17:13:26.184333+00:00",
+  "generated_utc": "2026-12-08T17:27:38.338098+00:00",
   "generated_date_wat": "2026-12-08",
   "target_time": "07:00 Africa/Lagos (WAT, UTC+1)",
   "scheduled_daily": true,
-  "last_attempt_utc": "2026-12-08T17:13:26.132665+00:00",
-  "last_successful_check_utc": "2026-12-08T17:13:26.132665+00:00",
+  "last_attempt_utc": "2026-12-08T17:27:38.239495+00:00",
+  "last_successful_check_utc": "2026-12-08T17:27:38.239495+00:00",
   "feed_health": "healthy",
   "coverage_note": "Three selected federal agency publication sources (FME and NUC RSS; UBEC public news API). This does not cover every state or institution. Discovery is not verification.",
   "sources_succeeded": [
