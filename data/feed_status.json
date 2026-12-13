@@ -1,5 +1,5 @@
 {
-  "last_attempt_utc": "2026-12-12T21:16:51.342427+00:00",
+  "last_attempt_utc": "2026-12-13T19:52:41.623695+00:00",
   "sources_ok": [
     {
       "source": "FME",
@@ -7,16 +7,16 @@
       "method": "rss"
     },
     {
-      "source": "UBEC",
-      "entries": 3,
-      "method": "official_json_api"
-    },
-    {
       "source": "NUC",
       "entries": 10,
       "method": "rss"
     }
   ],
-  "failures": [],
+  "failures": [
+    {
+      "source": "UBEC",
+      "error": "HTTP Error 520: <none>"
+    }
+  ],
   "number_of_discoveries": 25
 }
