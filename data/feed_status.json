@@ -1,5 +1,5 @@
 {
-  "last_attempt_utc": "2026-12-17T12:05:17.393093+00:00",
+  "last_attempt_utc": "2026-12-18T11:14:16.953341+00:00",
   "sources_ok": [
     {
       "source": "FME",
@@ -7,16 +7,16 @@
       "method": "rss"
     },
     {
-      "source": "UBEC",
-      "entries": 3,
-      "method": "official_json_api"
-    },
-    {
       "source": "NUC",
       "entries": 10,
       "method": "rss"
     }
   ],
-  "failures": [],
-  "number_of_discoveries": 27
+  "failures": [
+    {
+      "source": "UBEC",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "number_of_discoveries": 30
 }
