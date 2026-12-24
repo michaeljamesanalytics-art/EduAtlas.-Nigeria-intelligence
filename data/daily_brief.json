@@ -1,11 +1,11 @@
 {
   "edition": "daily-discovery-v2",
-  "generated_utc": "2026-12-23T12:53:22.825486+00:00",
-  "generated_date_wat": "2026-12-23",
+  "generated_utc": "2026-12-24T12:22:31.760117+00:00",
+  "generated_date_wat": "2026-12-24",
   "target_time": "07:00 Africa/Lagos (WAT, UTC+1)",
   "scheduled_daily": true,
-  "last_attempt_utc": "2026-12-23T12:53:22.765740+00:00",
-  "last_successful_check_utc": "2026-12-23T12:53:22.765740+00:00",
+  "last_attempt_utc": "2026-12-24T12:22:31.700078+00:00",
+  "last_successful_check_utc": "2026-12-24T12:22:31.700078+00:00",
   "feed_health": "healthy",
   "coverage_note": "Three selected federal agency publication sources (FME and NUC RSS; UBEC public news API). This does not cover every state or institution. Discovery is not verification.",
   "sources_succeeded": [
@@ -26,44 +26,7 @@
     }
   ],
   "sources_failed": [],
-  "recent_unreviewed_discoveries": [
-    {
-      "id": "auto-fme20261216niteracunveilshistoric2026rankingofnigerianp",
-      "date": "2026-12-16",
-      "headline": "NiTERAC Unveils Historic 2026 Ranking of Nigerian Polytechnics and Allied Institutions",
-      "topic": "Tertiary education",
-      "agency": "FME",
-      "url": "https://education.gov.ng/niterac-unveils-historic-2026-ranking-of-nigerian-polytechnics-and-allied-institutions/",
-      "status": "Unreviewed discovery"
-    },
-    {
-      "id": "auto-fme20261216fceokenetopsnigeriasfirstevernationalranking",
-      "date": "2026-12-16",
-      "headline": "FCE Okene Tops Nigeria’s First-Ever National Ranking of Colleges of Education",
-      "topic": "Governance",
-      "agency": "FME",
-      "url": "https://education.gov.ng/fce-okene-tops-nigerias-first-ever-national-ranking-of-colleges-of-education/",
-      "status": "Unreviewed discovery"
-    },
-    {
-      "id": "auto-fme20261216universityofibadantopsnigerias2026university",
-      "date": "2026-12-16",
-      "headline": "University of Ibadan tops Nigeria’s 2026 university rankings",
-      "topic": "Tertiary education",
-      "agency": "FME",
-      "url": "https://education.gov.ng/university-of-ibadan-tops-nigerias-2026-university-rankings/",
-      "status": "Unreviewed discovery"
-    },
-    {
-      "id": "auto-fme20261216stipendiumhungaricumscholarship20272028acade",
-      "date": "2026-12-16",
-      "headline": "Stipendium Hungaricum Scholarship 2027/2028 Academic Year",
-      "topic": "Tertiary education",
-      "agency": "FME",
-      "url": "https://education.gov.ng/stipendium-hungaricum-scholarship-2027-2028-academic-year/",
-      "status": "Unreviewed discovery"
-    }
-  ],
-  "discovery_count_recent": 4,
+  "recent_unreviewed_discoveries": [],
+  "discovery_count_recent": 0,
   "editorial_status": "Automated discovery only. Check original publisher, date, claim, and independent implementation evidence before relying on a record."
 }
